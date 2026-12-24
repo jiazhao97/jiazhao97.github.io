@@ -1,9 +1,9 @@
 {% if page.carousel.size > 0 %}
 <div class="jz-highlights" style="--jz-height:{{ include.height | default: 320 | plus: 0 }}px;--jz-mobile:{{ include.mobile_height | default: 180 | plus: 0 }}px" data-delay="{{ include.duration | default: 6 | escape }}" role="region" aria-label="Research highlights" aria-roledescription="carousel" lang="en">
 <style>
-.jz-highlights{max-width:100%;margin:1.6rem auto;font:inherit;color:inherit;background:white;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
+.jz-highlights{--jz-accent:#52adc8;max-width:100%;margin:1.6rem auto;font:inherit;color:inherit;background:white;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
 .jz-highlights *{box-sizing:border-box}
-.jz-highlights .jz-head{margin:0;padding:12px 4%;background:color-mix(in srgb,var(--jz-accent) 10%,white);border-bottom:1px solid #dbe4eb}
+.jz-highlights .jz-head{margin:0;padding:12px 4%;background:rgba(82,173,200,0.20);border-bottom:1px solid #dbe4eb}
 .jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
 .jz-highlights .jz-stage{display:grid}
 .jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:56% 44%;align-items:center;padding:18px 4%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
@@ -49,7 +49,7 @@
 <p class="jz-head">Research highlights</p>
 <div class="jz-stage">
 {% for item in page.carousel %}
-  {% assign caption = item.title | append: item.authors | append: item.description | append: item.journal | strip %}
+  {% assign caption = item.title | append: item.authors | append: item.description | append: item.journal | remove: '**' | strip %}
   {% assign url = item.link | default: '' | strip %}
   {% assign src = item.image | relative_url %}
   {% if item.image contains '://' %}{% assign src = item.image %}{% endif %}
@@ -61,10 +61,10 @@
     </div>
     {% unless caption == '' %}
     <div class="jz-copy">
-      {% if item.title and item.title != blank %}<p class="jz-name"><strong>{{ item.title | escape }}</strong></p>{% endif %}
+      {% if item.title and item.title != blank %}<p class="jz-name"><strong>{{ item.title | remove: '**' | escape }}</strong></p>{% endif %}
       {% if item.authors and item.authors != blank %}<p class="jz-authors">{% assign jz_parts = item.authors | split: '**' %}{% for part in jz_parts %}{% assign jz_bold = forloop.index0 | modulo: 2 %}{% if jz_bold == 1 %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape }}{% endif %}{% endfor %}</p>{% endif %}
       {% if item.journal and item.journal != blank %}
-        {% assign jz_journal = item.journal | strip %}
+        {% assign jz_journal = item.journal | remove: '**' | strip %}
         {% assign jz_year = jz_journal | split: ',' | last | strip %}
         {% assign jz_number = jz_year | plus: 0 | append: '' %}
         {% if jz_journal contains ',' and jz_year.size == 4 and jz_number == jz_year %}
@@ -82,30 +82,27 @@
   </div>
 {% endfor %}
 </div>
-<div class="jz-bar" hidden><div class="jz-dots"></div><p class="jz-controls"><button type="button" aria-label="Previous project">←</button><button type="button" class="jz-play"></button><button type="button" aria-label="Next project">→</button></p></div>
+{% if page.carousel.size > 1 %}
+<div class="jz-bar">
+  <div class="jz-dots">
+    {% for slide in page.carousel %}
+    <button type="button" class="jz-dot" aria-label="Show slide {{ forloop.index }}" aria-current="{{ forloop.first }}"></button>
+    {% endfor %}
+  </div>
+  <p class="jz-controls">
+    <button type="button" aria-label="Previous project">←</button>
+    <button type="button" class="jz-play">Play</button>
+    <button type="button" aria-label="Next project">→</button>
+  </p>
+</div>
 <script>
-(()=>{
-  const root=document.currentScript.parentElement;
-  const find=s=>root.querySelector(s);
-  // Sample a normal paragraph link to follow the site's own theme.
-  const probe=document.createElement('a');
-  probe.href='#';
-  probe.hidden=true;
-  find('.jz-head').append(probe);
-  root.style.setProperty('--jz-accent',getComputedStyle(probe).color);
-  probe.remove();
-  const [prev,play,next]=root.querySelectorAll('button');
-  const panels=[...root.querySelectorAll('.jz-panel')], dots=[];
-  if(panels.length<2)return;
-  find('.jz-bar').hidden=false;
+(function(){
+  const root=document.currentScript.closest('.jz-highlights');
+  const [prev,play,next]=root.querySelectorAll('.jz-controls button');
+  const panels=root.querySelectorAll('.jz-panel');
+  const dots=root.querySelectorAll('.jz-dot');
   const seconds=Number(root.dataset.delay)||6;
-  panels.forEach((panel,i)=>{
-    const b=document.createElement('button');
-    b.type='button'; b.className='jz-dot';
-    b.setAttribute('aria-label','Show '+(i+1)+' — '+panel.querySelector('img').alt);
-    b.onclick=()=>manual(i);
-    find('.jz-dots').append(b); dots.push(b);
-  });
+  dots.forEach((b,i)=>{b.onclick=()=>manual(i);});
   let index=0,timer,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(n){
     index=(n+panels.length)%panels.length;
@@ -134,5 +131,6 @@
   show(0);schedule();
 })();
 </script>
+{% endif %}
 </div>
 {% endif %}
