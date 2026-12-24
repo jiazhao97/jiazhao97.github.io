@@ -10,7 +10,7 @@ redirect_from:
 
 ------
 
-I am Jia Zhao, currently a tenure-track Associate Professor in the School of Mathematical Sciences at Shanghai Jiao Tong University. Welcome to our Data Science Laboratory! Our research focuses on developing novel statistical machine learning, deep learning and AI methods to address fundamental challenges in data science, with a particular emphasis on biomedical applications. Join us in exploring new ideas and pursuing innovative research together.
+I am Jia Zhao (赵佳), currently a tenure-track Associate Professor in the School of Mathematical Sciences at Shanghai Jiao Tong University. Welcome to our Data Science Laboratory! Our research focuses on developing novel statistical machine learning, deep learning and AI methods to address fundamental challenges in data science, with a particular emphasis on biomedical applications. Join us in exploring new ideas and pursuing innovative research together.
 
 We welcome all students with interests. I would be happy to discuss opportunities with you.
 
@@ -25,10 +25,10 @@ Research Interest
 
 Education & Work Experiences
 ------
-* Associate Professor (tenure-track), School of Mathematical Sciences, Shanghai Jiao Tong University, 2026.7-present.
-* Postdoctoral Associate, Department of Biostatistics, Yale University, 2023.10-2026.6. Mentors: Prof. Hongyu Zhao, Prof. Rui Chang.
-* PhD in Mathematics, Department of Mathematics, The Hong Kong University of Science and Technology, 2019.9-2023.8. Advisor: Prof. Can Yang
-* Bachelor of Science in Mathematics, School of Mathematical Sciences, Beijing Normal University, 2015.9-2019.6.
+* Associate Professor (tenure-track), [School of Mathematical Sciences](https://www.math.sjtu.edu.cn/Default/index), [Shanghai Jiao Tong University](https://www.sjtu.edu.cn/), 2026.7-present.
+* Postdoctoral Associate, [Department of Biostatistics](https://ysph.yale.edu/research/department-research/biostatistics/), [Yale University](https://www.yale.edu/), 2023.10-2026.6. Mentors: [Prof. Hongyu Zhao](https://ysph.yale.edu/profile/hongyu-zhao/), [Prof. Rui Chang](https://medicine.yale.edu/profile/rui-chang/).
+* PhD in Mathematics, [Department of Mathematics](https://www.math.hkust.edu.hk/), [The Hong Kong University of Science and Technology](https://hkust.edu.hk/), 2019.9-2023.8. Advisor: [Prof. Can Yang](https://sites.google.com/site/eeyangc/).
+* Bachelor of Science in Mathematics, [School of Mathematical Sciences](https://math.bnu.edu.cn/), [Beijing Normal University](https://www.bnu.edu.cn/), 2015.9-2019.6.
 
 Contact
 ------
