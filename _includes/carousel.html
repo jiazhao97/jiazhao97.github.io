@@ -6,12 +6,12 @@
 .jz-highlights .jz-head{margin:0;padding:12px 4%;background:rgba(82,173,200,0.20);border-bottom:1px solid #dbe4eb}
 .jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
 .jz-highlights .jz-stage{display:grid}
-.jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:56% 44%;align-items:center;padding:18px 4%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
+.jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:46% 54%;align-items:center;padding:18px 2.5%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
 .jz-highlights .jz-panel[aria-hidden=false]{visibility:visible;opacity:1}
 .jz-highlights .jz-name{margin:0 0 .45em;font-weight:700;line-height:1.35}
 .jz-highlights .jz-name strong,.jz-highlights .jz-ref strong,.jz-highlights .jz-authors strong{font-weight:700;color:inherit}
 .jz-highlights .jz-authors{margin:0 0 .25em}
-.jz-highlights .jz-copy{padding-left:1.25em}
+.jz-highlights .jz-copy{padding-left:16px}
 @container(max-width:640px){.jz-highlights .jz-copy{padding:14px 0 6px}}
 .jz-highlights .jz-desc{margin:14px 0;font-size:clamp(15px,2.2cqw,19px);line-height:1.45}
 .jz-highlights .jz-ref{margin:0}
@@ -41,6 +41,10 @@
 .jz-highlights .jz-panel{min-width:0;overflow-wrap:anywhere}
 .jz-highlights .jz-panel.jz-wide{grid-template-columns:100%;padding:0;align-content:center;background:white}
 .jz-highlights .jz-fig a{display:block;width:max-content;margin:0 auto;padding:0;border:0}
+@container(min-width:641px){
+.jz-highlights .jz-panel:not(.jz-wide) .jz-fig a{width:100%}
+.jz-highlights .jz-panel:not(.jz-wide) .jz-fig img{width:100%!important;object-fit:contain}
+}
 .jz-highlights .jz-fig a:after{display:none}
 .jz-highlights .jz-fig a:focus-visible{outline-offset:-3px}
 .jz-highlights .jz-dots{display:flex;flex-wrap:wrap}
