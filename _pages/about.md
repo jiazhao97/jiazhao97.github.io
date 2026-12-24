@@ -14,7 +14,7 @@ I am Jia Zhao, currently a tenure-track Associate Professor in the School of Mat
 
 We welcome all students with interests. I would be happy to discuss opportunities with you.
 
-This is [My Homepage at SJTU Website](https://www.math.sjtu.edu.cn/Default/teachershow/tags/MDAwMDAwMDAwMLJ4fpeGpKF2).
+This is [my Homepage at SJTU Website](https://www.math.sjtu.edu.cn/Default/teachershow/tags/MDAwMDAwMDAwMLJ4fpeGpKF2).
 
 Research Interest
 ------
@@ -22,6 +22,13 @@ Research Interest
 * Statistical machine learning
 * AI for science
 * Data science
+
+Education & Work Experiences
+------
+* Associate Professor (tenure-track), School of Mathematical Sciences, Shanghai Jiao Tong University, 2026.7-present.
+* Postdoctoral Associate, Department of Biostatistics, Yale University, 2023.10-2026.6. Mentors: Prof. Hongyu Zhao, Prof. Rui Chang.
+* PhD in Mathematics, Department of Mathematics, The Hong Kong University of Science and Technology, 2019.9-2023.8. Advisor: Prof. Can Yang
+* Bachelor of Science in Mathematics, School of Mathematical Sciences, Beijing Normal University, 2015.9-2019.6.
 
 Contact
 ------
