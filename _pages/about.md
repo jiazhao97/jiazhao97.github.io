@@ -9,6 +9,7 @@ redirect_from:
 
 carousel:
   - image: "/images/STitch3D.png"
+    journal: "Nature Machine Intelligence, 2023"
     link: "https://doi.org/10.1038/s42256-023-00734-1"
   - image: "/images/Portal.png"
     link: "https://doi.org/10.1038/s41588-026-02579-x"
