@@ -25,31 +25,10 @@ Research Interest
 
 Education & Work Experiences
 ------
-- July. 2026 - Present, Associate Professor (tenure-track)
-[School of Mathematical Sciences](https://www.math.sjtu.edu.cn/Default/teachershow/tags/MDAwMDAwMDAwMLJ4fpeGpKF2), [Shanghai Jiao Tong University](https://www.sjtu.edu.cn/)
-
-
-
-
-<p style="text-align: justify">
-Before that, I was a Postdoctoral Associate in the Department of Biostatistics at <a href="https://www.yale.edu/" style="color:#52adc8;">Yale University</a>, mentored by <a href="https://ysph.yale.edu/profile/hongyu-zhao/" style="color:#52adc8;">Prof. Hongyu Zhao</a> and <a href="https://medicine.yale.edu/profile/rui-chang/" style="color:#52adc8;">Prof. Rui Chang</a>. I obtained my PhD degree from the Department of Mathematics at the Hong Kong University of Science and Technology (<a href="https://hkust.edu.hk/" style="color:#52adc8;">HKUST</a>) supervised by <a href="https://sites.google.com/site/eeyangc/" style="color:#52adc8;">Prof. Can Yang</a>.
-</p>
-
-<p style="text-align: justify">
-My research focuses on developing novel statistical machine learning and artificial intelligence (AI) methods to address fundamental challenges in data science, with an emphasis on biomedical applications. We develop AI-driven, statistically principled, and computationally efficient algorithms for analyzing single-cell, spatial omics, and genetic data. By integrating mathematical modeling, statistical inference, and computational innovation with applications, our research aims to build reliable computational methods that advance scientific discovery and deepen our understanding of health and disease.
-</p>
-
-We are actively looking for motivated students and postdoctoral researchers to join our group. If you are interested in our research, please send your CV to me by email. 
-
-This is [my Homepage at SJTU Website](https://www.math.sjtu.edu.cn/Default/teachershow/tags/MDAwMDAwMDAwMLJ4fpeGpKF2). You can download a copy of my CV [here](/files/cv.Jia.Zhao.20260716.pdf).
-
-
-Research Interest
-------
-* Deep learning
-* Statistical learning
-* AI for science
-
+- Tenure-track Associate Professor, School of Mathematical Sciences, Shanghai Jiao Tong University, 2026.7-present. [My Homepage at SJTU Website](https://www.math.sjtu.edu.cn/Default/teachershow/tags/MDAwMDAwMDAwMLJ4fpeGpKF2).
+- Postdoctoral Associate, <a href="https://www.yale.edu/" style="color:#52adc8;">Yale University</a>, 2023.10-2026.6. Mentors: <a href="https://ysph.yale.edu/profile/hongyu-zhao/" style="color:#52adc8;">Prof. Hongyu Zhao</a>, <a href="https://medicine.yale.edu/profile/rui-chang/" style="color:#52adc8;">Prof. Rui Chang</a>.
+- PhD in Mathematics, The Hong Kong University of Science and Technology, 2019.9-2023.8. Advisor: <a href="https://sites.google.com/site/eeyangc/" style="color:#52adc8;">Prof. Can Yang</a>.
+- Bachelor of Science in Mathematics, Beijing Normal University, 2015.9-2019.6.
 
 Contact
 ------
