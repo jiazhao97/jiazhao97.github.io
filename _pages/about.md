@@ -12,7 +12,7 @@ redirect_from:
 
 I am Jia Zhao (赵佳), currently a tenure-track Associate Professor in the School of Mathematical Sciences at Shanghai Jiao Tong University. Welcome to our Data Science Laboratory! Our research focuses on developing novel statistical machine learning, deep learning and AI methods to address fundamental challenges in data science, with a particular emphasis on biomedical applications. Join us in exploring new ideas and pursuing innovative research together.
 
-We welcome all students with interests. I would be happy to discuss opportunities with you.
+We are actively looking for motivated students and researchers to join our team. Please email me if you are interested.
 
 This is [my Homepage at SJTU Website](https://www.math.sjtu.edu.cn/Default/teachershow/tags/MDAwMDAwMDAwMLJ4fpeGpKF2).
 
