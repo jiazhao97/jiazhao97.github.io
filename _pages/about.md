@@ -6,6 +6,13 @@ author_profile: true
 redirect_from: 
   - /about/
   - /about.html
+
+carousel:
+  - image: "/images/STitch3D.png"
+    link: "https://doi.org/10.1038/s42256-023-00734-1"
+  - image: "/images/Portal.png"
+    link: "https://doi.org/10.1038/s41588-026-02579-x"
+
 ---
 
 ------
@@ -24,6 +31,8 @@ Research Interest
 * Statistical machine learning
 * AI for science
 * Data science
+
+{% include carousel.html duration="6" %}
 
 Education & Work Experiences
 ------
