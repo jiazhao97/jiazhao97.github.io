@@ -1,16 +1,15 @@
 {% if page.carousel.size > 0 %}
 <div class="jz-highlights" style="--jz-height:{{ include.height | default: 320 | plus: 0 }}px;--jz-mobile:{{ include.mobile_height | default: 180 | plus: 0 }}px" data-delay="{{ include.duration | default: 6 | escape }}" role="region" aria-label="Research highlights" aria-roledescription="carousel" lang="en">
 <style>
-.jz-highlights{max-width:940px;margin:1.6rem auto;font:16px/1.5 system-ui,sans-serif;color:#142e44;background:#f5f8fa;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
+.jz-highlights{max-width:940px;margin:1.6rem auto;font:inherit;color:#142e44;background:white;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
 .jz-highlights *{box-sizing:border-box}
-.jz-highlights .jz-head,.jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
-.jz-highlights .jz-head{padding-top:21px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#346073}
+.jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
 .jz-highlights .jz-stage{display:grid}
-.jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:43% 57%;align-items:center;padding:6px 4% 16px 5%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
+.jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:43% 57%;align-items:center;padding:16px 4% 16px 5%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
 .jz-highlights .jz-panel[aria-hidden=false]{visibility:visible;opacity:1}
 .jz-highlights .jz-name{font:bold clamp(32px,5.5cqw,54px)/1.12 Georgia,serif;letter-spacing:-.035em}
 .jz-highlights .jz-desc{margin:14px 0;font-size:clamp(15px,2.2cqw,19px);line-height:1.45}
-.jz-highlights .jz-ref{font-size:13px;color:#475f72}
+.jz-highlights .jz-ref{margin:0;color:#475f72}
 .jz-highlights a.jz-paper{display:inline-block;margin-top:18px;text-decoration:none;color:#006762;font-size:14px;font-weight:650;border-bottom:1px solid #89b8b7}
 .jz-highlights a.jz-paper:hover{color:#003939;border-color:currentColor}
 .jz-highlights a.jz-paper:after{content:none}
@@ -25,11 +24,10 @@
 .jz-highlights .jz-dot[aria-current=true]:before{background:#087974;width:21px}
 .jz-highlights .jz-play{width:58px;font-size:13px}
 @container(max-width:560px){
-.jz-highlights .jz-panel{grid-template-columns:100%;align-content:start;padding:6px 6% 8px}
+.jz-highlights .jz-panel{grid-template-columns:100%;align-content:start;padding:16px 6% 8px}
 .jz-highlights .jz-fig{--jz-size:var(--jz-mobile)}
 .jz-highlights .jz-desc{margin:8px 0}
 .jz-highlights a.jz-paper{margin-top:10px}
-.jz-highlights .jz-head{font-size:10px;letter-spacing:.08em}
 .jz-highlights .jz-bar{padding:6px 3%}
 }
 @media(prefers-reduced-motion:reduce){.jz-highlights .jz-panel{transition:none}}
@@ -42,7 +40,6 @@
 .jz-highlights .jz-bar>div:last-child{flex-shrink:0}
 .jz-highlights [hidden]{display:none!important}
 </style>
-<div class="jz-head"><span>Research highlights</span><span class="jz-num"></span></div>
 <div class="jz-stage">
 {% for item in page.carousel %}
   {% assign caption = item.title | append: item.description | append: item.journal | strip %}
@@ -54,7 +51,7 @@
     <div>
       {% if item.title != blank %}<div class="jz-name">{{ item.title | escape }}</div>{% endif %}
       {% if item.description != blank %}<div class="jz-desc">{{ item.description | escape }}</div>{% endif %}
-      {% if item.journal != blank %}<div class="jz-ref">{{ item.journal | escape }}</div>{% endif %}
+      {% if item.journal != blank %}<p class="jz-ref">{{ item.journal | escape }}</p>{% endif %}
       {% if url != '' %}<a class="jz-paper" href="{{ url | escape }}" target="_blank" rel="noopener">Read paper ↗</a>{% endif %}
     </div>
     {% endunless %}
@@ -91,7 +88,6 @@
       p.setAttribute('aria-hidden',String(i!==index));
       dots[i].setAttribute('aria-current',String(i===index));
     });
-    find('.jz-num').textContent=String(index+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
   }
   function schedule(){
     clearInterval(timer);
