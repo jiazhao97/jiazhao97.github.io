@@ -1,0 +1,116 @@
+{% if page.carousel.size > 0 %}
+<div class="jz-highlights" style="--jz-height:{{ include.height | default: 320 | plus: 0 }}px;--jz-mobile:{{ include.mobile_height | default: 180 | plus: 0 }}px" data-delay="{{ include.duration | default: 6 | escape }}" role="region" aria-label="Research highlights" aria-roledescription="carousel" lang="en">
+<style>
+.jz-highlights{max-width:940px;margin:1.6rem auto;font:16px/1.5 system-ui,sans-serif;color:#142e44;background:#f5f8fa;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
+.jz-highlights *{box-sizing:border-box}
+.jz-highlights .jz-head,.jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
+.jz-highlights .jz-head{padding-top:21px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#346073}
+.jz-highlights .jz-stage{display:grid}
+.jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:43% 57%;align-items:center;padding:6px 4% 16px 5%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
+.jz-highlights .jz-panel[aria-hidden=false]{visibility:visible;opacity:1}
+.jz-highlights .jz-name{font:bold clamp(32px,5.5cqw,54px)/1.12 Georgia,serif;letter-spacing:-.035em}
+.jz-highlights .jz-desc{margin:14px 0;font-size:clamp(15px,2.2cqw,19px);line-height:1.45}
+.jz-highlights .jz-ref{font-size:13px;color:#475f72}
+.jz-highlights a.jz-paper{display:inline-block;margin-top:18px;text-decoration:none;color:#006762;font-size:14px;font-weight:650;border-bottom:1px solid #89b8b7}
+.jz-highlights a.jz-paper:hover{color:#003939;border-color:currentColor}
+.jz-highlights a.jz-paper:after{content:none}
+.jz-highlights .jz-fig{min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;--jz-size:var(--jz-height)}
+.jz-highlights .jz-fig img{display:block;width:auto!important;max-width:none!important;height:var(--jz-size)!important;max-height:none!important;margin:0 auto;padding:0;box-shadow:none;border:0}
+.jz-highlights .jz-bar{border-top:1px solid #dbe4eb;background:white}
+.jz-highlights button{appearance:none;display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:#23435a;padding:0;margin:0;border:0;border-radius:6px;width:36px;height:36px;font:20px system-ui}
+.jz-highlights button:hover{background:#e5f2f2}
+.jz-highlights :focus-visible{outline:2px solid #087974;outline-offset:1px}
+.jz-highlights .jz-dot{width:27px}
+.jz-highlights .jz-dot:before{content:"";width:8px;height:8px;background:#b6c6cf;border-radius:8px}
+.jz-highlights .jz-dot[aria-current=true]:before{background:#087974;width:21px}
+.jz-highlights .jz-play{width:58px;font-size:13px}
+@container(max-width:560px){
+.jz-highlights .jz-panel{grid-template-columns:100%;align-content:start;padding:6px 6% 8px}
+.jz-highlights .jz-fig{--jz-size:var(--jz-mobile)}
+.jz-highlights .jz-desc{margin:8px 0}
+.jz-highlights a.jz-paper{margin-top:10px}
+.jz-highlights .jz-head{font-size:10px;letter-spacing:.08em}
+.jz-highlights .jz-bar{padding:6px 3%}
+}
+@media(prefers-reduced-motion:reduce){.jz-highlights .jz-panel{transition:none}}
+.jz-highlights .jz-panel{min-width:0;overflow-wrap:anywhere}
+.jz-highlights .jz-panel.jz-wide{grid-template-columns:100%;padding:0;align-content:center;background:white}
+.jz-highlights .jz-fig a{display:block;width:max-content;margin:0 auto;padding:0;border:0}
+.jz-highlights .jz-fig a:after{display:none}
+.jz-highlights .jz-fig a:focus-visible{outline-offset:-3px}
+.jz-highlights .jz-dots{display:flex;flex-wrap:wrap}
+.jz-highlights .jz-bar>div:last-child{flex-shrink:0}
+.jz-highlights [hidden]{display:none!important}
+</style>
+<div class="jz-head"><span>Research highlights</span><span class="jz-num"></span></div>
+<div class="jz-stage">
+{% for item in page.carousel %}
+  {% assign caption = item.title | append: item.description | append: item.journal | strip %}
+  {% assign url = item.link | default: '' | strip %}
+  {% assign src = item.image | relative_url %}
+  {% if item.image contains '://' %}{% assign src = item.image %}{% endif %}
+  <div class="jz-panel{% if caption == '' %} jz-wide{% endif %}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+    {% unless caption == '' %}
+    <div>
+      {% if item.title != blank %}<div class="jz-name">{{ item.title | escape }}</div>{% endif %}
+      {% if item.description != blank %}<div class="jz-desc">{{ item.description | escape }}</div>{% endif %}
+      {% if item.journal != blank %}<div class="jz-ref">{{ item.journal | escape }}</div>{% endif %}
+      {% if url != '' %}<a class="jz-paper" href="{{ url | escape }}" target="_blank" rel="noopener">Read paper ↗</a>{% endif %}
+    </div>
+    {% endunless %}
+    <div class="jz-fig">
+      {% if url != '' %}<a href="{{ url | escape }}" target="_blank" rel="noopener">{% endif %}
+      <img src="{{ src | escape }}" alt="{{ item.alt | default: item.title | default: item.image | escape }}">
+      {% if url != '' %}</a>{% endif %}
+    </div>
+  </div>
+{% endfor %}
+</div>
+<div class="jz-bar" hidden><div class="jz-dots"></div><div><button type="button" aria-label="Previous project">←</button><button type="button" class="jz-play"></button><button type="button" aria-label="Next project">→</button></div></div>
+<script>
+(()=>{
+  const root=document.currentScript.parentElement;
+  const find=s=>root.querySelector(s);
+  const [prev,play,next]=root.querySelectorAll('button');
+  const panels=[...root.querySelectorAll('.jz-panel')], dots=[];
+  if(panels.length<2)return;
+  find('.jz-bar').hidden=false;
+  const seconds=Number(root.dataset.delay)||6;
+  panels.forEach((panel,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='jz-dot';
+    b.setAttribute('aria-label','Show '+(i+1)+' — '+panel.querySelector('img').alt);
+    b.onclick=()=>manual(i);
+    find('.jz-dots').append(b); dots.push(b);
+  });
+  let index=0,timer,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    index=(n+panels.length)%panels.length;
+    panels.forEach((p,i)=>{
+      p.inert=i!==index;
+      p.setAttribute('aria-hidden',String(i!==index));
+      dots[i].setAttribute('aria-current',String(i===index));
+    });
+    find('.jz-num').textContent=String(index+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
+  }
+  function schedule(){
+    clearInterval(timer);
+    play.textContent=auto?'Pause':'Play';
+    if(auto&&!document.hidden)timer=setInterval(()=>show(index+1),seconds*1000);
+  }
+  function manual(n){auto=false;show(n);schedule()}
+  prev.onclick=()=>manual(index-1);
+  next.onclick=()=>manual(index+1);
+  play.onclick=()=>{auto=!auto;schedule()};
+  root.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();manual(index+(e.key==='ArrowLeft'?-1:1));dots[index].focus();
+    }
+  });
+  root.addEventListener('focusin',e=>{if(e.target!==play){auto=false;schedule()}});
+  document.addEventListener('visibilitychange',schedule);
+  show(0);schedule();
+})();
+</script>
+</div>
+{% endif %}
