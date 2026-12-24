@@ -1,12 +1,6 @@
 {% if page.carousel.size > 0 %}
 <div class="jz-highlights" style="--jz-height:{{ include.height | default: 320 | plus: 0 }}px;--jz-mobile:{{ include.mobile_height | default: 180 | plus: 0 }}px" data-delay="{{ include.duration | default: 6 | escape }}" role="region" aria-label="Research highlights" aria-roledescription="carousel" lang="en">
 <style>
-{% if page.url == '/' or page.permalink == '/' or page.url == '/about/' %}
-@media (min-width:1024px){
-  #main{max-width:{{ include.page_width | default: 1440 | plus: 0 }}px}
-  #main > article.page{padding-right:2%;box-sizing:border-box}
-}
-{% endif %}
 .jz-highlights{max-width:100%;margin:1.6rem auto;font:inherit;color:inherit;background:white;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
 .jz-highlights *{box-sizing:border-box}
 .jz-highlights .jz-head{margin:0;padding:12px 4%;background:color-mix(in srgb,var(--jz-accent) 10%,white);border-bottom:1px solid #dbe4eb}
