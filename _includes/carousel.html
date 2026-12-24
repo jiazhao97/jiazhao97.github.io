@@ -1,33 +1,40 @@
 {% if page.carousel.size > 0 %}
 <div class="jz-highlights" style="--jz-height:{{ include.height | default: 320 | plus: 0 }}px;--jz-mobile:{{ include.mobile_height | default: 180 | plus: 0 }}px" data-delay="{{ include.duration | default: 6 | escape }}" role="region" aria-label="Research highlights" aria-roledescription="carousel" lang="en">
 <style>
-.jz-highlights{max-width:940px;margin:1.6rem auto;font:inherit;color:#142e44;background:white;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
+.jz-highlights{max-width:940px;margin:1.6rem auto;font:inherit;color:inherit;background:white;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
 .jz-highlights *{box-sizing:border-box}
+.jz-highlights .jz-head{margin:0;padding:20px 5% 10px}
 .jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
 .jz-highlights .jz-stage{display:grid}
 .jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:43% 57%;align-items:center;padding:16px 4% 16px 5%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
 .jz-highlights .jz-panel[aria-hidden=false]{visibility:visible;opacity:1}
-.jz-highlights .jz-name{font:bold clamp(32px,5.5cqw,54px)/1.12 Georgia,serif;letter-spacing:-.035em}
+.jz-highlights .jz-name{margin:0 0 .45em;font-weight:700;line-height:1.35}
+.jz-highlights .jz-authors strong{font-weight:700;color:inherit}
+.jz-highlights .jz-authors{margin:0 0 .25em}
+.jz-highlights .jz-copy{padding-right:1em}
+@container(max-width:560px){.jz-highlights .jz-copy{padding-right:0}}
 .jz-highlights .jz-desc{margin:14px 0;font-size:clamp(15px,2.2cqw,19px);line-height:1.45}
-.jz-highlights .jz-ref{margin:0;color:#475f72}
-.jz-highlights a.jz-paper{display:inline-block;margin-top:18px;text-decoration:none;color:#006762;font-size:14px;font-weight:650;border-bottom:1px solid #89b8b7}
-.jz-highlights a.jz-paper:hover{color:#003939;border-color:currentColor}
+.jz-highlights .jz-ref{margin:0}
+.jz-highlights .jz-read{margin:18px 0 0}
+.jz-highlights a.jz-paper{font:inherit;color:var(--jz-accent);text-decoration:underline;text-underline-offset:.16em}
+.jz-highlights a.jz-paper:hover{text-decoration-thickness:2px}
 .jz-highlights a.jz-paper:after{content:none}
 .jz-highlights .jz-fig{min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;--jz-size:var(--jz-height)}
 .jz-highlights .jz-fig img{display:block;width:auto!important;max-width:none!important;height:var(--jz-size)!important;max-height:none!important;margin:0 auto;padding:0;box-shadow:none;border:0}
 .jz-highlights .jz-bar{border-top:1px solid #dbe4eb;background:white}
-.jz-highlights button{appearance:none;display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:#23435a;padding:0;margin:0;border:0;border-radius:6px;width:36px;height:36px;font:20px system-ui}
-.jz-highlights button:hover{background:#e5f2f2}
-.jz-highlights :focus-visible{outline:2px solid #087974;outline-offset:1px}
+.jz-highlights button{appearance:none;display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:var(--jz-accent);padding:0;margin:0;border:0;border-radius:6px;width:36px;height:36px;font:20px system-ui}
+.jz-highlights button:hover{background:color-mix(in srgb,var(--jz-accent) 9%,white)}
+.jz-highlights :focus-visible{outline:2px solid var(--jz-accent);outline-offset:1px}
 .jz-highlights .jz-dot{width:27px}
-.jz-highlights .jz-dot:before{content:"";width:8px;height:8px;background:#b6c6cf;border-radius:8px}
-.jz-highlights .jz-dot[aria-current=true]:before{background:#087974;width:21px}
-.jz-highlights .jz-play{width:58px;font-size:13px}
+.jz-highlights .jz-dot:before{content:"";width:8px;height:8px;background:var(--jz-accent);opacity:.28;border-radius:8px}
+.jz-highlights .jz-dot[aria-current=true]:before{background:var(--jz-accent);opacity:1;width:21px}
+.jz-highlights .jz-controls{display:flex;align-items:center;margin:0;flex-shrink:0}
+.jz-highlights .jz-play{width:auto;min-width:3.4em;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
 @container(max-width:560px){
 .jz-highlights .jz-panel{grid-template-columns:100%;align-content:start;padding:16px 6% 8px}
 .jz-highlights .jz-fig{--jz-size:var(--jz-mobile)}
 .jz-highlights .jz-desc{margin:8px 0}
-.jz-highlights a.jz-paper{margin-top:10px}
+.jz-highlights .jz-read{margin-top:10px}
 .jz-highlights .jz-bar{padding:6px 3%}
 }
 @media(prefers-reduced-motion:reduce){.jz-highlights .jz-panel{transition:none}}
@@ -37,22 +44,23 @@
 .jz-highlights .jz-fig a:after{display:none}
 .jz-highlights .jz-fig a:focus-visible{outline-offset:-3px}
 .jz-highlights .jz-dots{display:flex;flex-wrap:wrap}
-.jz-highlights .jz-bar>div:last-child{flex-shrink:0}
 .jz-highlights [hidden]{display:none!important}
 </style>
+<p class="jz-head">Research highlights</p>
 <div class="jz-stage">
 {% for item in page.carousel %}
-  {% assign caption = item.title | append: item.description | append: item.journal | strip %}
+  {% assign caption = item.title | append: item.authors | append: item.description | append: item.journal | strip %}
   {% assign url = item.link | default: '' | strip %}
   {% assign src = item.image | relative_url %}
   {% if item.image contains '://' %}{% assign src = item.image %}{% endif %}
   <div class="jz-panel{% if caption == '' %} jz-wide{% endif %}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
     {% unless caption == '' %}
-    <div>
-      {% if item.title != blank %}<div class="jz-name">{{ item.title | escape }}</div>{% endif %}
-      {% if item.description != blank %}<div class="jz-desc">{{ item.description | escape }}</div>{% endif %}
-      {% if item.journal != blank %}<p class="jz-ref">{{ item.journal | escape }}</p>{% endif %}
-      {% if url != '' %}<a class="jz-paper" href="{{ url | escape }}" target="_blank" rel="noopener">Read paper ↗</a>{% endif %}
+    <div class="jz-copy">
+      {% if item.title and item.title != blank %}<p class="jz-name">{{ item.title | escape }}</p>{% endif %}
+      {% if item.authors and item.authors != blank %}<p class="jz-authors">{% assign jz_parts = item.authors | split: '**' %}{% for part in jz_parts %}{% assign jz_bold = forloop.index0 | modulo: 2 %}{% if jz_bold == 1 %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape }}{% endif %}{% endfor %}</p>{% endif %}
+      {% if item.journal and item.journal != blank %}<p class="jz-ref">{{ item.journal | escape }}</p>{% endif %}
+      {% if item.description and item.description != blank %}<div class="jz-desc">{{ item.description | escape }}</div>{% endif %}
+      {% if url != '' %}<p class="jz-read"><a class="jz-paper" href="{{ url | escape }}" target="_blank" rel="noopener">Read paper ↗</a></p>{% endif %}
     </div>
     {% endunless %}
     <div class="jz-fig">
@@ -63,11 +71,18 @@
   </div>
 {% endfor %}
 </div>
-<div class="jz-bar" hidden><div class="jz-dots"></div><div><button type="button" aria-label="Previous project">←</button><button type="button" class="jz-play"></button><button type="button" aria-label="Next project">→</button></div></div>
+<div class="jz-bar" hidden><div class="jz-dots"></div><p class="jz-controls"><button type="button" aria-label="Previous project">←</button><button type="button" class="jz-play"></button><button type="button" aria-label="Next project">→</button></p></div>
 <script>
 (()=>{
   const root=document.currentScript.parentElement;
   const find=s=>root.querySelector(s);
+  // Sample a normal paragraph link to follow the site's own theme.
+  const probe=document.createElement('a');
+  probe.href='#';
+  probe.hidden=true;
+  find('.jz-head').append(probe);
+  root.style.setProperty('--jz-accent',getComputedStyle(probe).color);
+  probe.remove();
   const [prev,play,next]=root.querySelectorAll('button');
   const panels=[...root.querySelectorAll('.jz-panel')], dots=[];
   if(panels.length<2)return;
