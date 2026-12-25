@@ -6,21 +6,12 @@
 .jz-highlights .jz-head{margin:0;padding:12px 4%;background:rgba(82,173,200,0.20);border-bottom:1px solid #dbe4eb}
 .jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
 .jz-highlights .jz-stage{display:grid}
-.jz-highlights .jz-panel{grid-area:1/1;display:grid;grid-template-columns:46% 54%;align-items:center;padding:18px 2.5%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
+.jz-highlights .jz-panel{grid-area:1/1;min-width:0;padding:16px 3%;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
 .jz-highlights .jz-panel[aria-hidden=false]{visibility:visible;opacity:1}
-.jz-highlights .jz-name{margin:0 0 .45em;font-weight:700;line-height:1.35}
-.jz-highlights .jz-name strong,.jz-highlights .jz-ref strong,.jz-highlights .jz-authors strong{font-weight:700;color:inherit}
-.jz-highlights .jz-authors{margin:0 0 .25em}
-.jz-highlights .jz-copy{padding-left:16px}
-@container(max-width:640px){.jz-highlights .jz-copy{padding:14px 0 6px}}
-.jz-highlights .jz-desc{margin:14px 0;font-size:clamp(15px,2.2cqw,19px);line-height:1.45}
-.jz-highlights .jz-ref{margin:0}
-.jz-highlights .jz-read{margin:18px 0 0}
-.jz-highlights a.jz-paper{font:inherit;color:var(--jz-accent);text-decoration:underline;text-underline-offset:.16em}
-.jz-highlights a.jz-paper:hover{text-decoration-thickness:2px}
-.jz-highlights a.jz-paper:after{content:none}
-.jz-highlights .jz-fig{min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;--jz-size:var(--jz-height)}
-.jz-highlights .jz-fig img{display:block;width:auto!important;max-width:none!important;height:var(--jz-size)!important;max-height:none!important;margin:0 auto;padding:0;box-shadow:none;border:0}
+.jz-highlights .jz-caption{margin:12px 0 0;text-align:center;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
+.jz-highlights .jz-fig{width:100%;--jz-size:var(--jz-height)}
+.jz-highlights .jz-fig a{display:block;border:0}
+.jz-highlights .jz-fig img{display:block;width:100%!important;height:var(--jz-size)!important;object-fit:contain;max-height:none!important;margin:0 auto;padding:0;box-shadow:none;border:0}
 .jz-highlights .jz-bar{border-top:1px solid #dbe4eb;background:white}
 .jz-highlights button{appearance:none;display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:var(--jz-accent);padding:0;margin:0;border:0;border-radius:6px;width:36px;height:36px;font:20px system-ui}
 .jz-highlights button:hover{background:color-mix(in srgb,var(--jz-accent) 9%,white)}
@@ -31,20 +22,10 @@
 .jz-highlights .jz-controls{display:flex;align-items:center;margin:0;flex-shrink:0}
 .jz-highlights .jz-play{width:auto;min-width:3.4em;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
 @container(max-width:640px){
-.jz-highlights .jz-panel{grid-template-columns:100%;align-content:start;padding:16px 6% 8px}
 .jz-highlights .jz-fig{--jz-size:var(--jz-mobile)}
-.jz-highlights .jz-desc{margin:8px 0}
-.jz-highlights .jz-read{margin-top:10px}
 .jz-highlights .jz-bar{padding:6px 3%}
 }
 @media(prefers-reduced-motion:reduce){.jz-highlights .jz-panel{transition:none}}
-.jz-highlights .jz-panel{min-width:0;overflow-wrap:anywhere}
-.jz-highlights .jz-panel.jz-wide{grid-template-columns:100%;padding:0;align-content:center;background:white}
-.jz-highlights .jz-fig a{display:block;width:max-content;margin:0 auto;padding:0;border:0}
-@container(min-width:641px){
-.jz-highlights .jz-panel:not(.jz-wide) .jz-fig a{width:100%}
-.jz-highlights .jz-panel:not(.jz-wide) .jz-fig img{width:100%!important;object-fit:contain}
-}
 .jz-highlights .jz-fig a:after{display:none}
 .jz-highlights .jz-fig a:focus-visible{outline-offset:-3px}
 .jz-highlights .jz-dots{display:flex;flex-wrap:wrap}
@@ -53,37 +34,24 @@
 <p class="jz-head">Research highlights</p>
 <div class="jz-stage">
 {% for item in page.carousel %}
-  {% assign caption = item.method | append: item.title | append: item.authors | append: item.description | append: item.journal | remove: '**' | strip %}
+  {% assign jz_key = item.image | split: '/' | last | split: '.' | first | downcase %}
+  {% assign caption = item.caption | default: '' | strip %}
+  {% if caption == '' %}
+    {% case jz_key %}
+      {% when 'portal' %}{% assign caption = 'The Portal method appeared in Nature Computational Science.' %}
+      {% when 'stitch3d' %}{% assign caption = 'The STitch3D method appeared in Nature Machine Intelligence.' %}
+    {% endcase %}
+  {% endif %}
   {% assign url = item.link | default: '' | strip %}
   {% assign src = item.image | relative_url %}
   {% if item.image contains '://' %}{% assign src = item.image %}{% endif %}
-  <div class="jz-panel{% if caption == '' %} jz-wide{% endif %}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+  <div class="jz-panel" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
     <div class="jz-fig">
       {% if url != '' %}<a href="{{ url | escape }}" target="_blank" rel="noopener">{% endif %}
-      <img src="{{ src | escape }}" alt="{{ item.alt | default: item.title | default: item.image | escape }}">
+      <img src="{{ src | escape }}" alt="{{ item.alt | default: caption | default: item.image | escape }}">
       {% if url != '' %}</a>{% endif %}
     </div>
-    {% unless caption == '' %}
-    <div class="jz-copy">
-      {% if item.method and item.method != blank %}<p class="jz-method" style="margin:0 0 .45em">{{ item.method | escape }}</p>{% endif %}
-      {% if item.title and item.title != blank %}<p class="jz-name"><strong>{{ item.title | remove: '**' | escape }}</strong></p>{% endif %}
-      {% if item.authors and item.authors != blank %}<p class="jz-authors">{% assign jz_parts = item.authors | split: '**' %}{% for part in jz_parts %}{% assign jz_bold = forloop.index0 | modulo: 2 %}{% if jz_bold == 1 %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape }}{% endif %}{% endfor %}</p>{% endif %}
-      {% if item.journal and item.journal != blank %}
-        {% assign jz_journal = item.journal | remove: '**' | strip %}
-        {% assign jz_year = jz_journal | split: ',' | last | strip %}
-        {% assign jz_number = jz_year | plus: 0 | append: '' %}
-        {% if jz_journal contains ',' and jz_year.size == 4 and jz_number == jz_year %}
-          {% assign jz_len = jz_journal.size | minus: 4 %}
-          {% assign jz_len = jz_journal | slice: 0, jz_len | strip | size | minus: 1 %}
-          <p class="jz-ref">{% if item.method and item.method != blank %}Published in {% endif %}<strong>{{ jz_journal | slice: 0, jz_len | strip | escape }}</strong>, {{ jz_year }}</p>
-        {% else %}
-          <p class="jz-ref">{% if item.method and item.method != blank %}Published in {% endif %}<strong>{{ jz_journal | escape }}</strong></p>
-        {% endif %}
-      {% endif %}
-      {% if item.description and item.description != blank %}<div class="jz-desc">{{ item.description | escape }}</div>{% endif %}
-      {% if url != '' %}<p class="jz-read"><a class="jz-paper" href="{{ url | escape }}" target="_blank" rel="noopener">Read paper ↗</a></p>{% endif %}
-    </div>
-    {% endunless %}
+    {% if caption != '' %}<p class="jz-caption">{{ caption | escape }}</p>{% endif %}
   </div>
 {% endfor %}
 </div>
