@@ -53,7 +53,7 @@
 <p class="jz-head">Research highlights</p>
 <div class="jz-stage">
 {% for item in page.carousel %}
-  {% assign caption = item.title | append: item.authors | append: item.description | append: item.journal | remove: '**' | strip %}
+  {% assign caption = item.method | append: item.title | append: item.authors | append: item.description | append: item.journal | remove: '**' | strip %}
   {% assign url = item.link | default: '' | strip %}
   {% assign src = item.image | relative_url %}
   {% if item.image contains '://' %}{% assign src = item.image %}{% endif %}
@@ -65,6 +65,7 @@
     </div>
     {% unless caption == '' %}
     <div class="jz-copy">
+      {% if item.method and item.method != blank %}<p class="jz-method" style="margin:0 0 .45em">{{ item.method | escape }}</p>{% endif %}
       {% if item.title and item.title != blank %}<p class="jz-name"><strong>{{ item.title | remove: '**' | escape }}</strong></p>{% endif %}
       {% if item.authors and item.authors != blank %}<p class="jz-authors">{% assign jz_parts = item.authors | split: '**' %}{% for part in jz_parts %}{% assign jz_bold = forloop.index0 | modulo: 2 %}{% if jz_bold == 1 %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape }}{% endif %}{% endfor %}</p>{% endif %}
       {% if item.journal and item.journal != blank %}
@@ -74,9 +75,9 @@
         {% if jz_journal contains ',' and jz_year.size == 4 and jz_number == jz_year %}
           {% assign jz_len = jz_journal.size | minus: 4 %}
           {% assign jz_len = jz_journal | slice: 0, jz_len | strip | size | minus: 1 %}
-          <p class="jz-ref"><strong>{{ jz_journal | slice: 0, jz_len | strip | escape }}</strong>, {{ jz_year }}</p>
+          <p class="jz-ref">{% if item.method and item.method != blank %}Published in {% endif %}<strong>{{ jz_journal | slice: 0, jz_len | strip | escape }}</strong>, {{ jz_year }}</p>
         {% else %}
-          <p class="jz-ref"><strong>{{ jz_journal | escape }}</strong></p>
+          <p class="jz-ref">{% if item.method and item.method != blank %}Published in {% endif %}<strong>{{ jz_journal | escape }}</strong></p>
         {% endif %}
       {% endif %}
       {% if item.description and item.description != blank %}<div class="jz-desc">{{ item.description | escape }}</div>{% endif %}
