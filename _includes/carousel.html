@@ -1,14 +1,14 @@
 {% if page.carousel.size > 0 %}
-<div class="jz-highlights" style="--jz-height:{{ include.height | default: 380 | plus: 0 }}px;--jz-mobile:{{ include.mobile_height | default: 215 | plus: 0 }}px" data-delay="{{ include.duration | default: 6 | escape }}" role="region" aria-label="Research highlights" aria-roledescription="carousel" lang="en">
+<div class="jz-highlights" style="--jz-height:{{ include.height | default: 375 | plus: 0 }}px;--jz-mobile:{{ include.mobile_height | default: 215 | plus: 0 }}px" data-delay="{{ include.duration | default: 6 | escape }}" role="region" aria-label="Research highlights" aria-roledescription="carousel" lang="en">
 <style>
 .jz-highlights{--jz-accent:#52adc8;max-width:100%;margin:1.6rem auto;font:inherit;color:inherit;background:white;border:1px solid #dbe4eb;border-radius:15px;overflow:hidden;container-type:inline-size}
 .jz-highlights *{box-sizing:border-box}
 .jz-highlights .jz-head{margin:0;padding:12px 4%;background:rgba(82,173,200,0.20);border-bottom:1px solid #dbe4eb}
 .jz-highlights .jz-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:6px}
 .jz-highlights .jz-stage{display:grid}
-.jz-highlights .jz-panel{grid-area:1/1;min-width:0;padding:6px 3% 10px;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
+.jz-highlights .jz-panel{grid-area:1/1;min-width:0;padding:2px 3% 0;visibility:hidden;opacity:0;transition:opacity .55s,visibility .55s}
 .jz-highlights .jz-panel[aria-hidden=false]{visibility:visible;opacity:1}
-.jz-highlights .jz-caption{margin:6px 0 0;text-align:center;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
+.jz-highlights .jz-caption{margin:2px 0 0;text-align:center;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
 .jz-highlights .jz-fig{width:100%;--jz-size:var(--jz-height)}
 .jz-highlights .jz-fig a{display:block;border:0}
 .jz-highlights .jz-fig img{display:block;width:100%!important;height:var(--jz-size)!important;object-fit:contain;max-height:none!important;margin:0 auto;padding:0;box-shadow:none;border:0}
