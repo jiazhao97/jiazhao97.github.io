@@ -9,12 +9,11 @@ redirect_from:
 
 carousel:
   - image: "/images/STitch3D.png"
-    title: "**Construction of a 3D whole organism spatial atlas by joint modelling of multiple slices with deep neural networks**"
-    authors: "Gefei Wang*, **Jia Zhao***, Yan Yan, et al."
-    journal: "**Nature Machine Intelligence**, 2023"
+    caption: "The STitch3D method appeared in Nature Machine Intelligence."
     link: "https://doi.org/10.1038/s42256-023-00734-1"
   - image: "/images/Portal.png"
-    link: "https://doi.org/10.1038/s41588-026-02579-x"
+    caption: "The Portal method appeared in Nature Computational Science."
+    link: "https://doi.org/10.1038/s43588-022-00251-y"
 
 ---
 
