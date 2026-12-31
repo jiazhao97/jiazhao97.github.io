@@ -8,18 +8,6 @@ author_profile: true
 ------
 
 
-Empolyment
-------
-* Tenure-track Associate Professor, School of Mathematical Sciences, Shanghai Jiao Tong University, 2026.7-present.
-* Postdoctoral Associate, Yale University, 2023.10-2026.6.
-
-
-Educaton
-------
-* PhD in Mathematics, The Hong Kong University of Science and Technology, 2019.9-2023.8.
-* Bachelor of Science in Mathematics, Beijing Normal University, 2015.9-2019.6.
-
-
 Honors
 ------
 * STATGEN Travel Award, 2025.
