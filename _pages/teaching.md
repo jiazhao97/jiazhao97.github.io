@@ -9,8 +9,12 @@ author_profile: true
 ------
 {% include base_path %}
 
+Instructor at Shanghai Jiao Tong University
+------
+* Advanced Algebra (Honor) I - Exercises Lesson, Fall 2026.
 
-Teaching Assistant at HKUST
+
+Teaching Assistant at the Hong Kong University of Science and Technology
 ------
 **Honored with Best Teaching Assistant for the Din-Yu Hsieh Teaching Awards in 2021 and 2022**
 
