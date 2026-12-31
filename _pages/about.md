@@ -29,7 +29,7 @@ I am Jia Zhao (赵佳), currently a tenure-track Associate Professor in the Scho
 
 Our group focuses on developing novel statistical machine learning, deep learning and AI methods to address computational challenges in data science, with an emphasis on biomedical applications. We develop methods for analyzing single-cell omics, spatial omics, and genetic data. By combining mathematical modeling with computational innovation, we aim to advance scientific discovery and deepen our understanding of biological systems and human disease. Join us in exploring new ideas and pursuing innovative research together.
 
-**We are actively looking for motivated Ph.D. students and postdoctoral researchers to join our group. If you are interested, please email me your CV and a brief paragraph describing your research interests.**
+**We are actively looking for motivated Ph.D. students and postdoctoral researchers to join our group. If you are interested, please feel free to email me with your CV.**
 
 This is [my Homepage at SJTU Website](https://www.math.sjtu.edu.cn/Default/teachershow/tags/MDAwMDAwMDAwMLJ4fpeGpKF2).
 
