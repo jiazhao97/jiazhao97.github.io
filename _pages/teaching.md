@@ -11,7 +11,7 @@ author_profile: true
 
 Instructor at Shanghai Jiao Tong University
 ------
-* Advanced Algebra (Honor) I - Exercises Lesson, Fall 2026.
+* MATH 1405H Advanced Algebra (Honor) I - Exercises Lesson, Fall 2026.
 
 
 Teaching Assistant at the Hong Kong University of Science and Technology
